@@ -3,6 +3,10 @@
 Screen an Ethereum address against sanctions and risk lists, map every counterparty it
 has moved value with, and get an explainable risk rating.
 
+It grew out of my work sourcing AML and crypto-investigation tools for the compliance
+teams of one of the world's largest banks: I wanted to understand from the inside how such
+tools reach a verdict.
+
 ```bash
 git clone https://github.com/romaxnova/crypto-patrol && cd crypto-patrol
 python -m venv .venv && source .venv/bin/activate
