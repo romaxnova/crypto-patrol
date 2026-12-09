@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Services — CryptoPatrol{% endblock %}
+{% block content %}
+<section class="panel">
+    <h1>Services</h1>
+    <p class="muted">What the platform does today, and what it deliberately does not claim to do.</p>
+</section>
+
+<section class="features">
+    <article>
+        <h2>Wallet screening</h2>
+        <p>Screen an address against every loaded list. Direct designations are reported
+           separately from counterparty exposure, because they are different findings.</p>
+    </article>
+    <article>
+        <h2>Counterparty mapping</h2>
+        <p>Every address the wallet exchanged value with, attributed where possible, with
+           per-asset volumes and first/last activity.</p>
+    </article>
+    <article>
+        <h2>Risk rating</h2>
+        <p>A 0–100 score with the contributing counterparties itemised, so the rating can be
+           reviewed rather than merely accepted.</p>
+    </article>
+    <article>
+        <h2>JSON API</h2>
+        <p><code>POST /api/scan</code> returns the full report for integration into existing
+           onboarding and monitoring flows.</p>
+    </article>
+</section>
+
+<section class="panel">
+    <h2>Scope and limits</h2>
+    <ul class="plain-list">
+        <li>Screening covers one hop: the wallet and the addresses it transacted with directly.</li>
+        <li>Exposure is expressed per asset. No fiat valuation is applied, because no price
+            feed is configured — an invented USD figure would be worse than none.</li>
+        <li>Coverage is only as good as the lists loaded. Check the footer for what is loaded.</li>
+        <li>Results are informational and are not legal advice or a compliance determination.</li>
+    </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}About — CryptoPatrol{% endblock %}
+{% block content %}
+<section class="panel">
+    <h1>About</h1>
+    <p>CryptoPatrol is an open wallet-screening tool for teams that need to know whether an
+       Ethereum address touches sanctioned or high-risk infrastructure before they transact
+       with it.</p>
+</section>
+
+<section class="panel" id="live">
+    <h2>Running with live data</h2>
+    <p class="muted">Out of the box the app runs entirely offline on synthetic data so it
+       works immediately. Two switches make it real:</p>
+    <h3>1. Live chain data</h3>
+    <pre><code>export CHAIN_PROVIDER=etherscan
+export ETHERSCAN_API_KEY=your_key_here   # free from etherscan.io/apis</code></pre>
+    <h3>2. A real sanctions list</h3>
+    <pre><code>flask seed --ofac            # downloads the OFAC SDN list
+flask seed --ofac SDN.CSV    # or import a file you already have</code></pre>
+    <p class="muted small">The banner at the top of every page disappears once both live
+       chain data and a non-fixture watchlist are in use.</p>
+</section>
+
+<section class="panel">
+    <h2>How the score works</h2>
+    <ol class="plain-list">
+        <li>If the wallet is itself on a list, the score is 100 and nothing else matters.</li>
+        <li>Otherwise each counterparty contributes its category weight multiplied by its
+            exposure share.</li>
+        <li>Exposure share is measured within each asset, and the worst asset is taken —
+            summing ETH and USDT without prices would be meaningless.</li>
+        <li>Contributions combine as <code>1 − Π(1 − wᵢ)</code>, so several moderate
+            exposures accumulate without any single one saturating the scale.</li>
+    </ol>
+</section>
+{% endblock %}

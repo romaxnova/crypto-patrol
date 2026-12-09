@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Screen a wallet — CryptoPatrol{% endblock %}
+
+{% block head %}
+{# Cytoscape is pinned to an exact version and loaded from the one CDN the CSP
+   allows. No integrity hash is set because it must be copied from cdnjs rather
+   than guessed -- a wrong hash blocks the script silently. Add one before any
+   production deploy; the page degrades to the table if the script never loads. #}
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Wallet screening</h1>
+    <p class="muted">Enter an Ethereum address to screen it against the loaded lists.</p>
+
+    <form id="scan-form" class="scan-form" autocomplete="off">
+        <label class="visually-hidden" for="address">Ethereum address</label>
+        <input id="address" name="address" type="text" spellcheck="false"
+               placeholder="0x0000000000000000000000000000000000000000" required>
+        <button class="button" type="submit" id="scan-button">Screen</button>
+    </form>
+    <p id="form-error" class="form-error" role="alert" hidden></p>
+    <p class="muted small">
+        Try any valid address. In demo mode results are synthetic but deterministic —
+        the same address always returns the same history.
+    </p>
+</section>
+
+<section id="results" hidden>
+    <div class="panel summary">
+        <div class="summary-head">
+            <div>
+                <h2 id="result-address" class="mono"></h2>
+                <p class="muted" id="result-meta"></p>
+            </div>
+            <div class="score-ring" id="score-ring" data-rating="MINIMAL">
+                <span id="score-value">0</span><small>/100</small>
+            </div>
+        </div>
+        <p id="result-rating" class="rating-line"></p>
+        <ul id="findings" class="findings"></ul>
+    </div>
+
+    <div class="panel">
+        <h2>Counterparties</h2>
+        <p class="muted small">
+            Exposure is the largest share of any single asset's volume that ran through
+            that address.
+        </p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Address</th>
+                        <th scope="col">Attribution</th>
+                        <th scope="col">Category</th>
+                        <th scope="col" class="num">Transfers</th>
+                        <th scope="col" class="num">Exposure</th>
+                        <th scope="col">Volume</th>
+                    </tr>
+                </thead>
+                <tbody id="counterparties"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Transfer graph</h2>
+        <p class="muted small">Red nodes are listed addresses. Scroll to zoom, drag to pan.</p>
+        <div id="cy" class="graph"></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='scan.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}CryptoPatrol — Wallet screening for digital assets{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Know who you are transacting with.</h1>
+        <p>
+            CryptoPatrol screens an Ethereum address against sanctions and risk lists,
+            maps every counterparty it has moved value with, and returns an explainable
+            risk rating you can put in a file note.
+        </p>
+        <form class="hero-form" action="{{ url_for('site.scan_page') }}" method="get">
+            <label class="visually-hidden" for="hero-address">Ethereum address</label>
+            <input id="hero-address" name="address" type="text" spellcheck="false"
+                   placeholder="0x… paste an Ethereum address" autocomplete="off">
+            <button class="button" type="submit">Screen it</button>
+        </form>
+    </div>
+    <div class="hero-card">
+        <div class="score-ring" data-rating="MEDIUM"><span>48</span><small>/100</small></div>
+        <ul class="hero-list">
+            <li><span class="dot critical"></span> Listed counterparties detected</li>
+            <li><span class="dot high"></span> Mixer exposure by asset</li>
+            <li><span class="dot low"></span> Exchange and DeFi attribution</li>
+        </ul>
+    </div>
+</section>
+
+<section class="features">
+    <article>
+        <h2>Screens what actually moves</h2>
+        <p>
+            ETH, internal transfers and ERC-20 tokens are all analysed. Most illicit value
+            moves as stablecoins, so reading native ETH alone misses the majority of it.
+        </p>
+    </article>
+    <article>
+        <h2>Explainable scoring</h2>
+        <p>
+            Exposure is measured as a share of volume within each asset, and every point of
+            the score traces back to a named counterparty and category.
+        </p>
+    </article>
+    <article>
+        <h2>Auditable sources</h2>
+        <p>
+            Every watchlist hit records which list it came from and its reference on that
+            list, so an analyst can verify a match rather than trust it.
+        </p>
+    </article>
+</section>
+
+<section class="panel center">
+    <h2>Ready to look at an address?</h2>
+    <p class="muted">No account required.</p>
+    <a class="button" href="{{ url_for('site.scan_page') }}">Open the screener</a>
+</section>
+{% endblock %}
