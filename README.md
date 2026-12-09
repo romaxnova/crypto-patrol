@@ -7,6 +7,20 @@ It grew out of my work sourcing AML and crypto-investigation tools for the compl
 teams of one of the world's largest banks: I wanted to understand from the inside how such
 tools reach a verdict.
 
+![A wallet screening in demo mode: a risk score of 49, three listed counterparties flagged, and the counterparty table with exposure per address](docs/screenshot-scan.png)
+
+*Demo mode: synthetic chain data and a fictional watchlist, labelled as such in the UI.*
+
+```mermaid
+flowchart LR
+    A(["Ethereum address"]) --> V["Validate<br/>EIP-55 checksum"]
+    V --> P["Fetch transfers<br/>demo generator or Etherscan"]
+    P --> C["Group by counterparty<br/>reverted transactions excluded"]
+    L[("Watchlists<br/>OFAC SDN, risk labels")] --> S
+    C --> S["Screen and score<br/>exposure per asset"]
+    S --> R(["Report<br/>rating, findings, counterparties, graph"])
+```
+
 ```bash
 git clone https://github.com/romaxnova/crypto-patrol && cd crypto-patrol
 python -m venv .venv && source .venv/bin/activate
